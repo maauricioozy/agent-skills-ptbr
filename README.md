@@ -38,6 +38,24 @@ O ganho exato de tokens e custo depende dos modelos, da tarefa e da quantidade d
 
 O formato segue a convenção de skills com um arquivo `SKILL.md` por pasta. Pode ser usado em agentes compatíveis, incluindo Codex e Claude Code.
 
+### Instalação recomendada
+
+O instalador portátil usa somente a biblioteca padrão do Python, aceita uma skill ou o pacote inteiro e preserva qualquer instalação existente. Confira primeiro o plano:
+
+```bash
+python scripts/install_skills.py --target codex --skill caprichar --dry-run
+```
+
+Remova `--dry-run` para instalar. Para instalar todas as skills no Claude Code:
+
+```bash
+python scripts/install_skills.py --target claude --all
+```
+
+Use `python scripts/install_skills.py --help` para consultar destinos alternativos e seleção múltipla.
+
+### Instalação manual
+
 ### Codex
 
 Copie a pasta da skill desejada para a pasta de skills do Codex:
