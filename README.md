@@ -1,4 +1,9 @@
-# Agent Skills PT-BR
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/capa-escuro.png">
+    <img src="docs/capa-claro.png" alt="Agent Skills PT-BR, skills em português. Métodos prontos para o seu agente trabalhar melhor.">
+  </picture>
+</p>
 
 Skills em português brasileiro para agentes de IA, nascidas de fluxos reais de trabalho e abertas como métodos portáteis, auditáveis e independentes de fornecedor.
 
@@ -103,3 +108,5 @@ Leia [CONTRIBUTING.md](CONTRIBUTING.md). Relatos de vulnerabilidade seguem [SECU
 ## Licença
 
 MIT. Consulte [LICENSE](LICENSE).
+
+<!-- outros-projetos -->
