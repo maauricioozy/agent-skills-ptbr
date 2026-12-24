@@ -15,7 +15,8 @@ LINK_PATTERN = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 PRIVATE_PATTERNS = {
     "nome interno de agência A": re.compile(r"contentdoc", re.IGNORECASE),
     "nome interno de agência B": re.compile(r"\bethos\b", re.IGNORECASE),
-    "perfil local do autor": re.compile(r"maaur", re.IGNORECASE),
+    # O nome da conta pública no GitHub começa igual e aparece nos links.
+    "perfil local do autor": re.compile(r"maaur(?!icioozy\b)", re.IGNORECASE),
     "caminho local do Windows": re.compile(r"[A-Z]:\\", re.IGNORECASE),
     "referência a cofre local": re.compile(r"cofre\.env|\[\[cofre:", re.IGNORECASE),
 }
