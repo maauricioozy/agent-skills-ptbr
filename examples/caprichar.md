@@ -63,15 +63,10 @@ Em 14 segundos saiu **"Aqui, vizinho, o pão sai quentinho."**, e o juiz aprovou
 
 ## Como ela trabalha
 
-```mermaid
-flowchart LR
-  A[Construir] --> B[Medir]
-  B --> C{Juiz que não viu<br>a construção}
-  C -- reprovou --> D[Corrigir só<br>o que falhou]
-  D --> B
-  C -- aprovou --> E[Entregar com<br>as provas]
-  C -- acabou o limite --> F[Entregar com a lista<br>do que falta]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/telas/ciclo-escuro.png">
+  <img src="../docs/telas/ciclo-claro.png" alt="O ciclo: construir, medir e passar por um juiz que não viu a construção. Se ele reprova, o agente corrige só o que falhou e mede de novo. Se aprova, entrega com as provas. Se o limite acaba, entrega com a lista do que falta.">
+</picture>
 
 1. Um construtor faz a melhor versão que consegue, com o modelo adequado à tarefa. O mais caro fica para o julgamento.
 2. Medições e testes pegam o que é objetivo, como erro, texto cortado e tamanho de letra, sem gastar julgamento.
