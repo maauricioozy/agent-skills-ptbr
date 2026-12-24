@@ -1,0 +1,16 @@
+{
+  "name": "agent-skills-ptbr",
+  "description": "Skills em português do Brasil para o Claude Code e o Codex.",
+  "owner": {
+    "name": "Maurício Ribeiro",
+    "url": "https://github.com/maauricioozy"
+  },
+  "plugins": [
+    {
+      "name": "skills-ptbr",
+      "source": "./",
+      "description": "Três skills em português do Brasil: caprichar, deep-research e humanizar-pt.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+name: Algo não funcionou
+description: Conte o que aconteceu. Não precisa entender de programação.
+labels: [defeito]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Foi com qual skill?
+      options: [humanizar-pt, deep-research, caprichar, Instalação]
+    validations:
+      required: true
+  - type: textarea
+    id: pedido
+    attributes:
+      label: O que você pediu?
+      description: Cole o pedido como você escreveu. Troque antes nomes, valores e dados pessoais.
+    validations:
+      required: true
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que veio, e o que você esperava?
+      description: Um print ajuda. Cubra nomes e dados pessoais.
+    validations:
+      required: true
+  - type: input
+    id: programa
+    attributes:
+      label: Onde você usou?
+      placeholder: Claude no navegador, Claude Code, Codex ou outro

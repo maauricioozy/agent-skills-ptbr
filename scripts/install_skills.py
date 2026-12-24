@@ -13,9 +13,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
 DEFAULT_TARGETS = {
-    "codex": Path.home() / ".codex" / "skills",
+    # https://learn.chatgpt.com/docs/build-skills
+    "codex": Path.home() / ".agents" / "skills",
+    # https://code.claude.com/docs/en/skills
     "claude": Path.home() / ".claude" / "skills",
 }
+# Até a 0.2.0, este instalador usava esta pasta. O Codex ainda a lê, e uma cópia em
+# cada lugar faria a mesma skill aparecer duas vezes.
+OLD_TARGETS = {"codex": Path.home() / ".codex" / "skills"}
 
 
 def available_skills() -> list[str]:
@@ -110,13 +115,15 @@ def main(argv: list[str] | None = None) -> int:
         else DEFAULT_TARGETS[args.target]
     )
     destinations = {name: target_root / name for name in selected}
-    conflicts = [
-        path for path in destinations.values() if path.exists() or path.is_symlink()
-    ]
+    occupied = list(destinations.values())
+    if args.destination is None and args.target in OLD_TARGETS:
+        occupied += [OLD_TARGETS[args.target] / name for name in selected]
+    conflicts = [path for path in occupied if path.exists() or path.is_symlink()]
     if conflicts:
         print("ERRO: instalação existente preservada:", file=sys.stderr)
         for path in conflicts:
             print(f"  - {path}", file=sys.stderr)
+        print("Para atualizar, apague as pastas desta lista e rode de novo.", file=sys.stderr)
         return 2
 
     action = "PLANO" if args.dry_run else "INSTALAR"

@@ -18,6 +18,9 @@ Execute:
 
 ```bash
 python scripts/validate_skills.py
+python -m unittest discover -s tests
 ```
 
-Revise também o exemplo da skill alterada e registre mudanças públicas de comportamento no changelog.
+Os exemplos em `examples/` são execuções reais, com data, modelo e tempo. Mudou o comportamento de uma skill, rode o pedido de novo e troque o exemplo inteiro. Não ajuste a resposta à mão.
+
+Registre mudanças públicas de comportamento no `CHANGELOG.md`. A `version` do `.claude-plugin/plugin.json` acompanha a primeira do changelog: sem número novo, quem instalou como plugin não recebe a mudança.

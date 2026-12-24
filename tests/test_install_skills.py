@@ -13,9 +13,13 @@ INSTALLER = ROOT / "scripts" / "install_skills.py"
 
 
 class InstallSkillsTests(unittest.TestCase):
-    def run_installer(self, *arguments: str) -> subprocess.CompletedProcess[str]:
+    def run_installer(
+        self, *arguments: str, home: Path | None = None
+    ) -> subprocess.CompletedProcess[str]:
         environment = os.environ.copy()
         environment["PYTHONIOENCODING"] = "utf-8"
+        if home is not None:
+            environment["HOME"] = environment["USERPROFILE"] = str(home)
         return subprocess.run(
             [sys.executable, str(INSTALLER), *arguments],
             cwd=ROOT,
@@ -57,6 +61,36 @@ class InstallSkillsTests(unittest.TestCase):
 
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertTrue((destination / "humanizar-pt" / "SKILL.md").is_file())
+
+    def test_default_destination_of_each_agent(self) -> None:
+        for target, folder in (("codex", ".agents"), ("claude", ".claude")):
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as temporary:
+                home = Path(temporary)
+                result = self.run_installer("--target", target, "--all", home=home)
+
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertTrue(
+                    (home / folder / "skills" / "caprichar" / "SKILL.md").is_file()
+                )
+                self.assertEqual([path.name for path in home.iterdir()], [folder])
+
+    def test_refuses_to_duplicate_skill_from_old_codex_folder(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            old = home / ".codex" / "skills" / "caprichar"
+            old.mkdir(parents=True)
+
+            result = self.run_installer(
+                "--target", "codex", "--skill", "caprichar", home=home
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(str(old), result.stderr)
+            self.assertFalse((home / ".agents").exists())
+
+            result = self.run_installer(
+                "--target", "codex", "--skill", "humanizar-pt", home=home
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_refuses_to_overwrite_existing_skill(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

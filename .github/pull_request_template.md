@@ -1,14 +1,12 @@
-## Problema
+## O que muda
 
-Descreva o comportamento que motivou a mudança.
+<!-- Uma ou duas frases: o que o agente passa a fazer diferente. -->
 
-## Alteração
+## Antes e depois
 
-Explique o que mudou e por quê.
+<!-- O mesmo pedido, com o resultado antigo e o novo. Use dados inventados. -->
 
-## Evidência
-
-- [ ] Incluí um exemplo reproduzível.
-- [ ] Executei `python scripts/validate_skills.py`.
-- [ ] Removi dados privados e caminhos locais.
-- [ ] Atualizei exemplo e changelog quando necessário.
+- [ ] `python scripts/validate_skills.py` passou
+- [ ] `python -m unittest discover -s tests` passou
+- [ ] O exemplo e o `CHANGELOG.md` acompanham a mudança
+- [ ] Não há dado pessoal nem caminho do meu computador

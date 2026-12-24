@@ -1,0 +1,64 @@
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pacote:
+    name: ${{ matrix.sistema }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [windows-latest, ubuntu-latest, macos-latest]
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -X utf8 scripts/validate_skills.py
+      - run: python -X utf8 -m unittest discover -s tests -v
+
+  # Instala dos dois jeitos do README e pergunta aos programas quais skills eles acharam
+  agentes:
+    name: Claude Code e Codex, ${{ matrix.sistema }}
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: npm install -g @openai/codex @anthropic-ai/claude-code
+      - run: claude plugin validate .
+      - name: Como plugin
+        run: |
+          claude plugin install skills-ptbr --marketplace ./
+          codex plugin marketplace add ./
+          codex plugin add skills-ptbr@agent-skills-ptbr
+          python -X utf8 tests/check_agents.py --plugin
+      - name: Pelo script
+        run: |
+          python -X utf8 scripts/install_skills.py --target codex --all
+          python -X utf8 scripts/install_skills.py --target claude --all
+          python -X utf8 tests/check_agents.py

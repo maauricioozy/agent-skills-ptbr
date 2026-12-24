@@ -1,0 +1,13 @@
+{
+  "name": "skills-ptbr",
+  "version": "0.3.0",
+  "description": "Três skills em português do Brasil: caprichar, deep-research e humanizar-pt.",
+  "author": {
+    "name": "Maurício Ribeiro",
+    "url": "https://github.com/maauricioozy"
+  },
+  "homepage": "https://github.com/maauricioozy/agent-skills-ptbr",
+  "repository": "https://github.com/maauricioozy/agent-skills-ptbr",
+  "license": "MIT",
+  "keywords": ["português", "skills", "pesquisa", "revisão de texto", "qualidade"]
+}
